@@ -44,9 +44,10 @@ fn main() {
         std::process::exit(1);
     });
 
-    challenges::y2026::day1::run(&content);
+    let result = challenges::y2026::day1::run(&content);
 
     println!("You entered the path {}", path);
+    println!("Result: {}", result);
 }
 
 fn ask(question: &str) -> String {
