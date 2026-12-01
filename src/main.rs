@@ -1,5 +1,7 @@
 use std::env;
+use std::fs;
 use std::io::{self, Write};
+mod challenges;
 
 fn main() {
     println!("Welcome to the advent of code!");
@@ -35,7 +37,14 @@ fn main() {
         }
     };
 
-    let path = format!("../years/{}/{}/{}", year, day, part);
+    let path = format!("src/challenges/y{}/day{}/{}", year, day, part);
+
+    let content = fs::read_to_string(&path).unwrap_or_else(|err| {
+        eprintln!("Could not read the file at {}: {}", path, err);
+        std::process::exit(1);
+    });
+
+    challenges::y2026::day1::run(&content);
 
     println!("You entered the path {}", path);
 }
