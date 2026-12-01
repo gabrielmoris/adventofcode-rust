@@ -2,6 +2,24 @@
 use std::collections::HashMap;
 
 pub fn run1(input: &str) -> Option<String> {
+    let mut ranked = get_counted_items(input);
+
+    ranked.sort_by(|a, b| b.1.cmp(&a.1));
+
+    let multiplication = ranked.iter().take(3).map(|(num, _)| num).product::<u32>();
+
+    Some(multiplication.to_string())
+}
+
+pub fn run2(input: &str) -> Option<String> {
+    let mut ranked = get_counted_items(input);
+    ranked.sort_by(|a, b| a.1.cmp(&b.1));
+    let multiplication = ranked.iter().take(3).map(|(num, _)| num).product::<u32>();
+
+    Some(multiplication.to_string())
+}
+
+fn get_counted_items(input: &str) -> Vec<(u32, usize)> {
     let lines: Vec<&str> = input.split('\n').collect();
 
     let mut counts: HashMap<u32, usize> = HashMap::new();
@@ -12,16 +30,5 @@ pub fn run1(input: &str) -> Option<String> {
         }
     }
 
-    let mut ranked: Vec<(u32, usize)> = counts.into_iter().collect();
-
-    ranked.sort_by(|a, b| b.1.cmp(&a.1));
-
-    let multiplication = ranked.iter().take(3).map(|(num, _)| num).product::<u32>();
-
-    Some(multiplication.to_string())
-}
-
-pub fn run2(input: &str) -> Option<String> {
-    // Implementation for part 2
-    None
+    counts.into_iter().collect()
 }

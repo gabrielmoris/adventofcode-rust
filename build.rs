@@ -2,6 +2,7 @@ use std::env;
 use std::fs;
 use std::path::Path;
 
+/// I check the content of challenges and generate a Solutions file that contains a function to lists the run1 and run2 functions for each given year and day.
 fn main() {
     println!("cargo:rerun-if-changed=src/challenges");
 
