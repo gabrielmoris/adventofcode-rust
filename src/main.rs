@@ -1,7 +1,9 @@
 use std::env;
 use std::fs;
 use std::io::{self, Write};
-mod challenges;
+mod solutions {
+    include!(concat!(env!("OUT_DIR"), "/solutions.rs"));
+}
 
 fn main() {
     println!("Welcome to the advent of code!");
@@ -37,17 +39,35 @@ fn main() {
         }
     };
 
-    let path = format!("src/challenges/y{}/day{}/{}", year, day, part);
+    let path_input = format!(
+        "{}/src/challenges/y{}/day{}/{}",
+        env!("CARGO_MANIFEST_DIR"),
+        year,
+        day,
+        part
+    );
 
-    let content = fs::read_to_string(&path).unwrap_or_else(|err| {
-        eprintln!("Could not read the file at {}: {}", path, err);
+    let content = fs::read_to_string(&path_input).unwrap_or_else(|err| {
+        eprintln!("Could not read the file at {}: {}", path_input, err);
         std::process::exit(1);
     });
 
-    let result = challenges::y2026::day1::run(&content);
+    let (run1, run2) = solutions::find(year, day).unwrap_or_else(|| {
+        eprintln!("There is no solution yet for {} day {}", year, day);
+        std::process::exit(1);
+    });
 
-    println!("You entered the path {}", path);
-    println!("Result: {}", result);
+    let result1 = run1(&content);
+    let result2 = run2(&content);
+
+    match result1 {
+        Some(val) => println!("Result 1: {}", val),
+        None => println!("Result 1: not implemented yet"),
+    }
+    match result2 {
+        Some(val) => println!("Result 2: {}", val),
+        None => println!("Result 2: not implemented yet"),
+    }
 }
 
 fn ask(question: &str) -> String {

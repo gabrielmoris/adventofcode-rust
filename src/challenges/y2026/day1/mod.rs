@@ -1,7 +1,7 @@
 // cargo run -- 2026 1 example
 use std::collections::HashMap;
 
-pub fn run(input: &str) -> String {
+pub fn run1(input: &str) -> Option<String> {
     let lines: Vec<&str> = input.split('\n').collect();
 
     let mut counts: HashMap<u32, usize> = HashMap::new();
@@ -18,5 +18,10 @@ pub fn run(input: &str) -> String {
 
     let multiplication = ranked.iter().take(3).map(|(num, _)| num).product::<u32>();
 
-    multiplication.to_string()
+    Some(multiplication.to_string())
+}
+
+pub fn run2(input: &str) -> Option<String> {
+    // Implementation for part 2
+    None
 }
