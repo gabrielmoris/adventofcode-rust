@@ -32,7 +32,7 @@ fn main() {
         .unwrap_or_else(|| ask("You want the example or the real input? (example/empty)"))
     {
         s if s == "example" => "example.txt",
-        s if s == "" => "input.txt",
+        s if s == "" || s == "." => "input.txt",
         _ => {
             eprintln!("Please write either 'example' or keep the input empty for the real input.");
             std::process::exit(1);
