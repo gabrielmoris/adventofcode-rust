@@ -34,13 +34,19 @@ pub fn run1(input: &str) -> Option<String> {
 pub fn run2(input: &str) -> Option<String> {
     let mut count = 0;
     let double_dimension_forest = parse_input(input);
+
     let rows = double_dimension_forest.len();
     for (current_row, current_line) in double_dimension_forest.iter().enumerate() {
         let cols = current_line.len();
-        for (current_col, &current_char) in current_line.iter().enumerate() {}
+        for (current_col, &current_char) in current_line.iter().enumerate() {
+            // Instead of finding thr # I go every position on the grid
+            // I check top right, top left bottom right and bottom left expanding and rotating in all posiitons
+            // i check when all are #
+            // I ad count +=1
+        }
     }
 
-    None
+    Some(count.to_string())
 }
 
 fn parse_input(input: &str) -> Vec<Vec<&str>> {
