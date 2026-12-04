@@ -2,25 +2,38 @@
 // example output is 16
 
 pub fn run1(input: &str) -> Option<String> {
-    let splitted_input: Vec<&str> = input.split('\n').collect();
-    let puzzle_input: Vec<Vec<char>> = splitted_input
-        .iter()
-        .map(|f| f.trim().chars().collect())
+    let puzzle_input: Vec<Vec<char>> = input
+        .lines()
+        .map(|line| line.trim().chars().collect())
         .collect();
 
     let mut result = 0;
 
-    // 1 compare every length of string until I find a pattern
-    // 2 I treat every ? as the color on the same column
-    // 3 I fill up the missing letters as if they also where ?
-    // 4 count the pattern dffound
-
     for line in puzzle_input.iter() {
-        let mut pattern = String::new();
+        for column_index in 1..=line.len() {
+            let mut slots: Vec<Option<char>> = vec![None; column_index];
+            let mut fits = true;
 
-        for p in 1..=line.len() {}
+            for (char_index, &ch) in line.iter().enumerate() {
+                if ch == '?' {
+                    continue;
+                }
 
-        println!(" pattern{:?}", pattern);
+                let current_slot = slots[char_index % column_index];
+
+                if current_slot.is_none() {
+                    slots[char_index % column_index] = Some(ch);
+                } else if current_slot != Some(ch) {
+                    fits = false;
+                    break;
+                }
+            }
+
+            if fits {
+                result += column_index;
+                break;
+            }
+        }
     }
 
     Some(result.to_string())
