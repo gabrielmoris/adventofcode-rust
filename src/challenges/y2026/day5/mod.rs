@@ -3,7 +3,7 @@
 
 pub fn run1(input: &str) -> Option<String> {
     // 1. Iterate over the instructions in brackets
-    // 2. get any result of the equation from 0 and save them when the result is unique
+    // 2. get any result of the equation from 0 and save them when the result is uniquer checking the symbol I can use .contains()
     // 3. make every possible sequence of 2 and save the unique results (including repeating own)
     // 4. make every possible sequence of 3 and save the unique results (including repeating own)
     // 5. return the sum of all unique results
