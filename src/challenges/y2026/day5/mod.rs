@@ -1,18 +1,30 @@
 // cargo run -- 2026 5 example
-// example output is 16
+// example output is 4268
+use std::collections::HashSet;
 
 pub fn run1(input: &str) -> Option<String> {
-    // 1. Iterate over the instructions in brackets
-    // 2. get any result of the equation from 0 and save them when the result is uniquer checking the symbol I can use .contains()
-    // 3. make every possible sequence of 2 and save the unique results (including repeating own)
-    // 4. make every possible sequence of 3 and save the unique results (including repeating own)
-    // 5. return the sum of all unique results
+    let mut results: HashSet<u64> = HashSet::new();
+    let instructions = extract_bracketed(input);
 
-    // let mut calculations_results: Vec<u32> = Vec::new();
+    results.insert(0); // 0 presses
 
-    // let extracted_input = extract_bracketed(input);
+    for first_button in &instructions {
+        let v1 = press(0, first_button);
+        results.insert(v1);
 
-    None
+        for second_button in &instructions {
+            let v2 = press(v1, second_button);
+            results.insert(v2);
+
+            for third_button in &instructions {
+                let v3 = press(v2, third_button);
+                results.insert(v3);
+            }
+        }
+    }
+
+    let total: u64 = results.iter().sum();
+    Some(total.to_string())
 }
 
 pub fn run2(input: &str) -> Option<String> {
@@ -40,4 +52,27 @@ fn extract_bracketed(input: &str) -> Vec<&str> {
     }
 
     extracted
+}
+
+fn press(value: u64, button: &str) -> u64 {
+    if button == "oct" {
+        let octal_text = format!("{:o}", value); // Rust can calculate the octal for me doing :o. Great!
+        octal_text.parse::<u64>().unwrap()
+    } else if button == "bksp" {
+        let mut formatted = format!("{}", value);
+        formatted.pop();
+        formatted.parse::<u64>().unwrap_or(0)
+    } else if let Some(n) = button.strip_prefix('*') {
+        let number: u64 = n.parse().unwrap();
+        value * number
+    } else if let Some(n) = button.strip_prefix('/') {
+        let number: u64 = n.parse().unwrap();
+        value / number
+    } else if let Some((a, b)) = button.split_once("->") {
+        let formatted = format!("{}", value);
+        formatted.replace(a, b).parse::<u64>().unwrap()
+    } else {
+        let glued = format!("{}{}", value, button);
+        glued.parse::<u64>().unwrap()
+    }
 }
