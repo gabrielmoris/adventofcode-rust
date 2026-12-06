@@ -4,17 +4,30 @@
 use std::collections::{HashMap, HashSet};
 
 pub fn run1(input: &str) -> Option<String> {
-    let ligths_with_connections = get_connections(input);
-    let external_lights: Vec<u32> = Vec::new();
+    let mut lights_with_connections = get_connections(input);
 
-    // 1. save in a vector "external_lights" all external lights (less than 4 connections)
-    // 2. remove the main lights from the ligths_with_connections
-    // 3. remove the removed main lights in the connections from other lights on ligths_with_connections
-    // 4. keep doing it until only one entry is on the ligths_with_connections
+    while lights_with_connections.len() > 1 {
+        let mut external_lights: Vec<u32> = Vec::new();
 
-    while ligths_with_connections.len() > 1 {}
+        for (&light, neighbors) in &lights_with_connections {
+            if neighbors.len() < 4 {
+                external_lights.push(light);
+            }
+        }
 
-    None
+        for external_light in &external_lights {
+            lights_with_connections.remove(&external_light);
+        }
+
+        for neighbors in lights_with_connections.values_mut() {
+            for removed in &external_lights {
+                neighbors.remove(removed);
+            }
+        }
+    }
+
+    let middle = lights_with_connections.keys().next()?;
+    Some(middle.to_string())
 }
 
 pub fn run2(input: &str) -> Option<String> {
