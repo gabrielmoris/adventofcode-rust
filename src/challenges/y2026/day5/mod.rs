@@ -1,12 +1,13 @@
 // cargo run -- 2026 5 example
-// example output is 4268
+// example output 1 is 4268
+// example output 2 is 35332647
 use std::collections::HashSet;
 
 pub fn run1(input: &str) -> Option<String> {
     let mut results: HashSet<u64> = HashSet::new();
     let instructions = extract_bracketed(input);
 
-    results.insert(0); // 0 presses
+    results.insert(0);
 
     for first_button in &instructions {
         let v1 = press(0, first_button);
@@ -28,7 +29,26 @@ pub fn run1(input: &str) -> Option<String> {
 }
 
 pub fn run2(input: &str) -> Option<String> {
-    None
+    let instructions = extract_bracketed(input);
+    let mut results: HashSet<u64> = HashSet::from([0]);
+    let mut found_new = true;
+
+    while found_new {
+        let mut new_numbers: Vec<u64> = Vec::new();
+        for &value in &results {
+            for button in &instructions {
+                let new_value = press(value, button);
+                if new_value <= 9999 && !results.contains(&new_value) {
+                    new_numbers.push(new_value);
+                }
+            }
+        }
+        found_new = !new_numbers.is_empty();
+        results.extend(new_numbers);
+    }
+
+    let total: u64 = results.iter().sum();
+    Some(total.to_string())
 }
 
 fn extract_bracketed(input: &str) -> Vec<&str> {
