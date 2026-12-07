@@ -1,6 +1,6 @@
 // cargo run -- 2026 2 example
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let pattern: Vec<char> = "roygbv".chars().collect();
     let splitted_input: Vec<&str> = input.split('\n').collect();
     let puzzle_input: Vec<char> = splitted_input[0].trim().chars().collect();
@@ -10,7 +10,7 @@ pub fn run1(input: &str) -> Option<String> {
     Some(result)
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, _: bool) -> Option<String> {
     let pattern: Vec<char> = "roygbv".chars().collect();
     let splitted_input: Vec<&str> = input.split('\n').collect();
     let puzzle_input: Vec<char> = splitted_input[1].trim().chars().collect();

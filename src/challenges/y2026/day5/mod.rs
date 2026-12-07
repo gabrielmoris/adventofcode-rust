@@ -3,7 +3,7 @@
 // example output 2 is 35332647
 use std::collections::HashSet;
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let mut results: HashSet<u64> = HashSet::new();
     let instructions = extract_bracketed(input);
 
@@ -28,7 +28,7 @@ pub fn run1(input: &str) -> Option<String> {
     Some(total.to_string())
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, _: bool) -> Option<String> {
     let instructions = extract_bracketed(input);
     let mut results: HashSet<u64> = HashSet::from([0]);
     let mut found_new = true;

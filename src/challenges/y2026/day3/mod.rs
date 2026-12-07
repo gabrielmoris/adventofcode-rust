@@ -1,6 +1,6 @@
 // cargo run -- 2026 3 example
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let mut count = 0;
     let double_dimension_forest = parse_input(input);
 
@@ -31,7 +31,7 @@ pub fn run1(input: &str) -> Option<String> {
     Some(count.to_string())
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, _: bool) -> Option<String> {
     let mut count = 0;
     let double_dimension_forest = parse_input(input);
 

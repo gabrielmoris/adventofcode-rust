@@ -57,8 +57,8 @@ fn main() {
         std::process::exit(1);
     });
 
-    let result1 = run1(&content);
-    let result2 = run2(&content);
+    let result1 = run1(&content, part == "example.txt");
+    let result2 = run2(&content, part == "example.txt");
 
     match result1 {
         Some(val) => println!("Result 1: {}", val),

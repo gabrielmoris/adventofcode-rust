@@ -1,7 +1,7 @@
 // cargo run -- 2026 1 example
 use std::collections::HashMap;
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let mut ranked = get_counted_items(input);
 
     ranked.sort_by(|a, b| b.1.cmp(&a.1));
@@ -11,7 +11,7 @@ pub fn run1(input: &str) -> Option<String> {
     Some(multiplication.to_string())
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, _: bool) -> Option<String> {
     let mut ranked = get_counted_items(input);
     ranked.sort_by(|a, b| a.1.cmp(&b.1));
     let multiplication = ranked.iter().take(3).map(|(num, _)| num).product::<u32>();

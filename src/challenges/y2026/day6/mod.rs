@@ -1,9 +1,9 @@
 // cargo run -- 2026 6 example
-// example output 1 is
-// example output 2 is
+// example output 1 is 6
+// example output 2 is 12,22
 use std::collections::{HashMap, HashSet};
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let mut lights_with_connections = get_connections(input);
 
     while lights_with_connections.len() > 1 {
@@ -30,7 +30,27 @@ pub fn run1(input: &str) -> Option<String> {
     Some(middle.to_string())
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, is_example: bool) -> Option<String> {
+    let lights_with_connections = get_connections(input);
+    let coordinates_example = HashMap::from([(1, (11, 20)), (2, (10, 22)), (3, (2, 20))]);
+    let coordinates_input = HashMap::from([(1, (47, 30)), (2, (29, 59)), (3, (56, 35))]);
+
+    let coordinates = if is_example {
+        coordinates_example
+    } else {
+        coordinates_input
+    };
+
+    let grid = create_grid(lights_with_connections, coordinates);
+
+    println!("{:?}", grid);
+
+    // Light id 1 is in 47,30 (11,20 in example)
+    // Light id 2 is in 29,59 (10,22 in example)
+    // Light id 3 is in 56,35 (12,20 in example)
+
+    // Last exercise is not usablein this case, I will need to create a grid,
+    // put the lights in the double dimension Vec and then locate the light 2026 (in the example will be light 7)
     None
 }
 
@@ -49,4 +69,16 @@ fn get_connections(input: &str) -> HashMap<u32, HashSet<u32>> {
         }
     }
     connections
+}
+
+pub type Coord = (u16, u16);
+
+fn create_grid(
+    input: HashMap<u32, HashSet<u32>>,
+    coordinates: HashMap<u32, Coord>,
+) -> Vec<Vec<u32>> {
+    let grid: Vec<Vec<u32>> = Vec::new();
+    let _ = (input, coordinates);
+
+    grid
 }

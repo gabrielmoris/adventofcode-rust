@@ -1,7 +1,7 @@
 // cargo run -- 2026 4 example
 // example output is 16
 
-pub fn run1(input: &str) -> Option<String> {
+pub fn run1(input: &str, _: bool) -> Option<String> {
     let puzzle_input: Vec<Vec<char>> = input
         .lines()
         .map(|line| line.trim().chars().collect())
@@ -16,7 +16,7 @@ pub fn run1(input: &str) -> Option<String> {
     Some(result.to_string())
 }
 
-pub fn run2(input: &str) -> Option<String> {
+pub fn run2(input: &str, _: bool) -> Option<String> {
     let puzzle_input: Vec<char> = input.lines().flat_map(|f| f.trim().chars()).collect();
 
     Some(count_instructions_per_line(&puzzle_input).to_string())
