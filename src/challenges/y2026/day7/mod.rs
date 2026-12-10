@@ -26,9 +26,9 @@ pub fn run2(input: &str, example: bool) -> Option<String> {
 
     // - locate returns different data (number + amount of each unknown name)
     //   instead of (i64, i64)
-    //   Between → add both recipes, divide by 2.
-    // - names with several lines: both recipes must be equal → solve for one
-    //   unknown and swap it in everywhere. Repeat until X has no unknowns.
+    //   Between: add both recipes, divide by 2.
+    // - names with several lines: both recipes must be equal, then solve for one
+    //   unknown and swap it in everywhere, and repeat until X has no unknowns.
 
     let commands = process_input(input);
 
