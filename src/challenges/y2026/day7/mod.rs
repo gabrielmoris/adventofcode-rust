@@ -4,11 +4,6 @@
 use std::collections::HashMap;
 
 pub fn run1(input: &str, _: bool) -> Option<String> {
-    // 1. divide in a Hashmap: key : {preposition, point_1, point_2 } DONE
-    // 2. start searching from SHOVEL
-    // 3. recurse from shovel to the missing coordinates until all (or sufficient) are known
-    // 4.return shovel possition
-
     let commands = process_input(input);
 
     let shovel_possition = locate(&commands, "SHOVEL");
@@ -64,5 +59,16 @@ fn pair(text: &str) -> (i64, i64) {
 }
 
 fn locate(commands: &HashMap<String, Rule>, target: &str) -> (i64, i64) {
-    todo!()
+    match &commands[target] {
+        Rule::At(x, y) => (*x, *y),
+        Rule::From(dx, dy, start) => {
+            let (start_x, start_y) = locate(commands, start);
+            (dx + start_x, dy + start_y)
+        }
+        Rule::Between(a, b) => {
+            let (a_x, a_y) = locate(commands, a);
+            let (b_x, b_y) = locate(commands, b);
+            ((a_x + b_x) / 2, (a_y + b_y) / 2)
+        }
+    }
 }
