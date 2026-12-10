@@ -6,15 +6,39 @@ use std::collections::HashMap;
 pub fn run1(input: &str, _: bool) -> Option<String> {
     let commands = process_input(input);
 
-    let shovel_possition = locate(&commands, "SHOVEL");
+    let shovel_possition = locate(&commands, "SHOVEL")?;
 
     let formatted_shovel_location = format!("{},{}", shovel_possition.0, shovel_possition.1);
 
     Some(formatted_shovel_location)
 }
 
-pub fn run2(input: &str, _: bool) -> Option<String> {
-    None
+pub fn run2(input: &str, example: bool) -> Option<String> {
+    if example {
+        return Some("No example".to_string());
+    }
+    // PART 2 (not done yet):
+    // X can't be found by following the rules, because its chain hits names
+    // that are never defined.
+    //
+    // Plan:
+    // - process_input differently (HashMap<String, Vec<Rule>>);
+
+    // - locate returns different data (number + amount of each unknown name)
+    //   instead of (i64, i64)
+    //   Between → add both recipes, divide by 2.
+    // - names with several lines: both recipes must be equal → solve for one
+    //   unknown and swap it in everywhere. Repeat until X has no unknowns.
+
+    let commands = process_input(input);
+
+    println!("{:?}", commands.get("X"));
+
+    // let x_possition = locate(&commands, "X");
+
+    // let formatted_x_location = format!("{},{}", x_possition.0, x_possition.1);
+
+    Some("This wont work".to_string())
 }
 
 #[derive(Debug)]
@@ -58,17 +82,17 @@ fn pair(text: &str) -> (i64, i64) {
     (x.parse().unwrap(), y.parse().unwrap())
 }
 
-fn locate(commands: &HashMap<String, Rule>, target: &str) -> (i64, i64) {
-    match &commands[target] {
-        Rule::At(x, y) => (*x, *y),
+fn locate(commands: &HashMap<String, Rule>, target: &str) -> Option<(i64, i64)> {
+    match commands.get(target)? {
+        Rule::At(x, y) => Some((*x, *y)),
         Rule::From(dx, dy, start) => {
-            let (start_x, start_y) = locate(commands, start);
-            (dx + start_x, dy + start_y)
+            let (start_x, start_y) = locate(commands, start)?;
+            Some((dx + start_x, dy + start_y))
         }
         Rule::Between(a, b) => {
-            let (a_x, a_y) = locate(commands, a);
-            let (b_x, b_y) = locate(commands, b);
-            ((a_x + b_x) / 2, (a_y + b_y) / 2)
+            let (a_x, a_y) = locate(commands, a)?;
+            let (b_x, b_y) = locate(commands, b)?;
+            Some(((a_x + b_x) / 2, (a_y + b_y) / 2))
         }
     }
 }
