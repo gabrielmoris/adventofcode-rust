@@ -13,8 +13,8 @@ pub fn run1(input: &str, _: bool) -> Option<String> {
     Some(formatted_shovel_location)
 }
 
-pub fn run2(input: &str, example: bool) -> Option<String> {
-    if example {
+pub fn run2(input: &str, is_example: bool) -> Option<String> {
+    if is_example {
         return Some("No example".to_string());
     }
     // PART 2 (not done yet):
