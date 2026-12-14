@@ -3,10 +3,6 @@
 // example output 2 is
 
 pub fn run1(input: &str, _: bool) -> Option<String> {
-    // I get the start and the length, and that would be the total of the string.
-    // I make a loop from the number 1 and i start pushing the string with chars reversed until it finishes
-    // I read from initial to end and
-
     let Seed {
         initial_string,
         password_start,
@@ -17,8 +13,6 @@ pub fn run1(input: &str, _: bool) -> Option<String> {
     let mut letters: Vec<char> = initial_string.chars().collect();
 
     while letters.len() < password_start + password_length - 1 {
-        // from i possition i get i number of chars, reverse and push to the string
-        // increment i
         let sliced_leters: Vec<char> = letters[i - 1..i - 1 + i].iter().rev().cloned().collect();
         letters.extend(sliced_leters);
         i += 1
@@ -32,7 +26,16 @@ pub fn run1(input: &str, _: bool) -> Option<String> {
 }
 
 pub fn run2(input: &str, _: bool) -> Option<String> {
+    // Need to improve performance since the calculations ascend until 100000000000000
     None
+}
+
+fn letter_at(seed: &Vec<char>, mut position: usize) -> char {
+    while position >= seed.len() {
+        // 1. find the step n that wrote this position
+        // 2. position = the index it was copied from
+    }
+    seed[position]
 }
 
 #[derive(Debug)]
